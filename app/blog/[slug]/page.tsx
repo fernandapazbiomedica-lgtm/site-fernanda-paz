@@ -130,13 +130,15 @@ export default async function ArtigoPage({ params }: Props) {
                       ))}
                     </ul>
                   );
+                // a capa já abre a matéria: a mesma foto não se repete no corpo
+                if (b.tipo === 'imagem' && b.src === a.imagem) return null;
                 if (b.tipo === 'imagem')
                   return (
                     <figure key={i} className="my-8">
                       <Foto
                         src={b.src || ''}
                         alt={b.alt || 'Imagem do artigo'}
-                        className="w-full h-auto rounded-lg"
+                        className="aspect-[4/5] w-full max-w-[420px] mx-auto"
                       />
                       {b.alt && (
                         <figcaption className="mt-3 text-[14px] text-tinta-3 italic text-center">
@@ -156,7 +158,7 @@ export default async function ArtigoPage({ params }: Props) {
                             <p className="text-[14px] text-tinta-3">{p.marca}</p>
                             <p className="text-[14px] text-tinta-2 mt-1">{p.porque}</p>
                             {p.href ? (
-                              <a href={p.href} target="_blank" rel="noopener" className="text-roxo font-medium text-[14px] hover:underline mt-2 inline-block">
+                              <a href={p.href} target="_blank" rel="nofollow sponsored noopener" className="text-roxo font-medium text-[14px] hover:underline mt-2 inline-block">
                                 Comprar aqui
                               </a>
                             ) : (
@@ -174,6 +176,17 @@ export default async function ArtigoPage({ params }: Props) {
                   </p>
                 );
               })}
+
+              {a.corpo.some((b) => b.tipo === 'produtos' && b.produtos.some((p) => p.href)) && (
+                <div className="mt-12 border-t border-linha pt-6">
+                  <p className="eyebrow-mute">Transparência</p>
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-tinta-3">
+                    Os links de produto desta página são links de afiliado: se você comprar por eles, a
+                    clínica pode receber uma comissão, sem custo adicional para você. Produto de prateleira não
+                    substitui avaliação: o que serve para o seu caso sai da consulta.
+                  </p>
+                </div>
+              )}
 
               {!REVISADO && (
               <p className="mt-10 text-[12.5px] text-tinta-3 border-l-2 border-roxo pl-4">

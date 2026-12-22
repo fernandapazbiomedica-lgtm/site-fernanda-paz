@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import { CATEGORIAS } from '@/lib/procedimentos';
-import { Reveal, CtaFaixa, Trilha, AvisoResultados } from '@/components/ui';
-import { AntesDepois } from '@/components/AntesDepois';
+import { CtaFaixa, Trilha, AvisoResultados } from '@/components/ui';
+import { GaleriaCasos } from '@/components/GaleriaCasos';
 import { Reels } from '@/components/Reels';
-import { CASOS_GALERIA } from '@/lib/imagens';
 import { SITE, MSG } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -33,29 +32,9 @@ export default function Resultados() {
         </div>
       </section>
 
-      {/* filtros */}
-      <section className="border-b border-linha sticky top-[73px] bg-papel/95 backdrop-blur z-30">
-        <div className="wrap py-4 flex gap-6 overflow-x-auto">
-          <span className="rotulo text-roxo whitespace-nowrap">Todos</span>
-          {CATEGORIAS.map((c) => (
-            <span key={c.slug} className="rotulo text-tinta-3 whitespace-nowrap">
-              {c.nome}
-            </span>
-          ))}
-        </div>
-      </section>
+      <GaleriaCasos categorias={CATEGORIAS.map(({ slug, nome }) => ({ slug, nome }))} />
 
-      <section className="wrap py-20 md:py-24">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14">
-          {CASOS_GALERIA.map((c, i) => (
-            <Reveal key={`${c.nome}-${i}`} delay={(i % 3) * 80}>
-              <div className={i % 3 === 1 ? 'lg:mt-10' : ''}>
-                <AntesDepois caso={c} className="aspect-[4/5] w-full" />
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
+      <section className="wrap pb-20 md:pb-24">
         <div className="mt-20 border-t border-linha pt-16">
           <p className="eyebrow text-roxo">Em movimento</p>
           <h2 className="display text-d2 mt-5 mb-3">
@@ -71,7 +50,7 @@ export default function Resultados() {
         <div className="mt-16 border-t border-linha pt-8">
           <AvisoResultados />
           <p className="text-[12px] text-tinta-3 mt-4 max-w-lg leading-relaxed">
-            Nenhuma imagem será publicada sem termo de autorização de uso assinado pela paciente, em
+            Nenhuma imagem é publicada sem termo de autorização de uso assinado pela paciente, em
             conformidade com as normas do conselho profissional.
           </p>
         </div>

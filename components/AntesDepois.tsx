@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useRef, useState, useCallback } from 'react';
+import { SITE } from '@/lib/site';
 
 /**
  * AntesDepois — um caso, uma moldura.
@@ -27,6 +28,22 @@ export type Caso = {
   depois?: string;
   composto?: string;
 };
+
+/**
+ * Legenda obrigatória do caso. O Código de Ética do Biomédico (Res. CFBM
+ * 330/2020, art. 10) pede a informação de divulgação autorizada na legenda de
+ * cada antes e depois, por isso ela acompanha a imagem e não só o rodapé.
+ */
+function Legenda({ nome, claro }: { nome: string; claro: boolean }) {
+  return (
+    <figcaption className="mt-5">
+      <span className="display text-[21px] block">{nome}</span>
+      <span className={`text-[12px] leading-relaxed block mt-1.5 ${claro ? 'text-white/65' : 'text-tinta-3'}`}>
+        {SITE.nome}, {SITE.crbm}. Divulgação autorizada pelo usuário.
+      </span>
+    </figcaption>
+  );
+}
 
 export function AntesDepois({
   caso,
@@ -54,7 +71,7 @@ export function AntesDepois({
             className="object-contain"
           />
         </div>
-        <figcaption className="display text-[21px] mt-5">{caso.nome}</figcaption>
+        <Legenda nome={caso.nome} claro={claro} />
       </figure>
     );
   }
@@ -174,7 +191,7 @@ function Comparador({
         </span>
       </div>
 
-      <figcaption className="display text-[21px] mt-5">{caso.nome}</figcaption>
+      <Legenda nome={caso.nome} claro={claro} />
     </figure>
   );
 }
