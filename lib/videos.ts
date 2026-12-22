@@ -15,6 +15,9 @@ export type Reel = {
   arquivo: string;
   titulo: string;
   categoria: string;
+  detalhe?: string;
+  /** arquivo sem trilha de áudio: o botão de som não aparece */
+  semSom?: true;
 };
 
 export const REELS: Reel[] = [
@@ -27,6 +30,19 @@ export const REELS: Reel[] = [
     arquivo: 'reel-labial-antes-depois',
     titulo: 'Preenchimento labial',
     categoria: 'facial',
+  },
+  {
+    arquivo: 'reel-harmonizacao-completa',
+    titulo: 'Harmonização facial',
+    detalhe: 'Olheiras, queixo, mandíbula, malar, bigode chinês e rinomodelação',
+    categoria: 'facial',
+    semSom: true,
+  },
+  {
+    arquivo: 'reel-rinomodelacao-labial',
+    titulo: 'Rinomodelação e preenchimento labial',
+    categoria: 'facial',
+    semSom: true,
   },
   {
     arquivo: 'reel-perfiloplastia',
@@ -49,3 +65,22 @@ export const REELS: Reel[] = [
     categoria: 'clinica',
   },
 ];
+
+/** o hero abre com os vídeos que têm trilha, para o botão de som sempre funcionar */
+export const REELS_HERO = REELS.filter((r) => !r.semSom);
+
+/**
+ * Vídeos que aparecem só na página do procedimento. O de vasinhos mostra a
+ * agulha: serve a quem já procura o tratamento, não a quem passeia pela home.
+ */
+const POR_PROCEDIMENTO: Record<string, Reel[]> = {
+  'tratamento-de-vasinhos': [
+    { arquivo: 'reel-vasinhos', titulo: 'Aplicação nos vasinhos', categoria: 'vascular', semSom: true },
+  ],
+  rinomodelacao: REELS.filter((r) =>
+    ['reel-rinomodelacao-labial', 'reel-harmonizacao-completa'].includes(r.arquivo),
+  ),
+  'harmonizacao-facial': REELS.filter((r) => r.arquivo === 'reel-harmonizacao-completa'),
+};
+
+export const reelsDoProcedimento = (slug: string): Reel[] => POR_PROCEDIMENTO[slug] ?? [];

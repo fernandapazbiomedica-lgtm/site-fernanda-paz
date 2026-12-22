@@ -10,6 +10,8 @@ import {
 import { Reveal, Pendente, CtaFaixa, Trilha, AvisoResultados } from '@/components/ui';
 import { Foto } from '@/components/Foto';
 import { imagemProcedimento, casosDoProcedimento } from '@/lib/imagens';
+import { Reels } from '@/components/Reels';
+import { reelsDoProcedimento } from '@/lib/videos';
 import { AntesDepois } from '@/components/AntesDepois';
 import { SITE, wa, MSG } from '@/lib/site';
 import { REVISADO } from '@/lib/revisao';
@@ -217,6 +219,19 @@ export default async function ProcedimentoPage({ params }: Props) {
           </div>
         </div>
       </section>
+      )}
+
+      {/* vídeo: só quando existe um deste procedimento */}
+      {reelsDoProcedimento(p.slug).length > 0 && (
+        <section className="wrap py-20 md:py-24">
+          <h2 className="display text-d2 mb-10">
+            O procedimento em <em className="italic">vídeo</em>
+          </h2>
+          <Reels lista={reelsDoProcedimento(p.slug)} />
+          <div className="mt-8">
+            <AvisoResultados />
+          </div>
+        </section>
       )}
 
       {/* relacionados */}

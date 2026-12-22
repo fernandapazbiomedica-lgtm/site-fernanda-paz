@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { REELS } from '@/lib/videos';
+import { REELS_HERO } from '@/lib/videos';
 
 /**
  * HeroReel — o vídeo que abre a home.
@@ -24,7 +24,7 @@ export function HeroReel({ className = '' }: { className?: string }) {
   const [estatico, setEstatico] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
 
-  const reel = REELS[atual];
+  const reel = REELS_HERO[atual];
 
   useEffect(() => {
     setEstatico(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -38,7 +38,7 @@ export function HeroReel({ className = '' }: { className?: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [atual, estatico]);
 
-  const proximo = () => setAtual((i) => (i + 1) % REELS.length);
+  const proximo = () => setAtual((i) => (i + 1) % REELS_HERO.length);
 
   const alternarSom = () => {
     const v = video.current;
@@ -116,7 +116,7 @@ export function HeroReel({ className = '' }: { className?: string }) {
           dedo. Por isso o botão carrega uma área de toque de 44px (o mínimo
           recomendado) em volta, invisível, e só o traço é pintado. */}
       <div className="absolute top-0 left-4 flex">
-        {REELS.map((r, i) => (
+        {REELS_HERO.map((r, i) => (
           <button
             key={r.arquivo}
             type="button"

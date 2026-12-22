@@ -33,10 +33,14 @@ const MACRO: Record<string, string> = {
   'bem-estar': '/images/cat-bem-estar.jpg',
 };
 
-type CasoIdentificado = Caso & { id: string };
+type CasoIdentificado = Caso & {
+  id: string;
+  /** false: aparece só na página do procedimento (segundo ângulo de um caso que já está na galeria) */
+  galeria?: false;
+};
 
-/** todos os casos autorizados, na ordem em que aparecem na galeria */
-export const CASOS_GALERIA: CasoIdentificado[] = [
+/** todos os casos autorizados, na ordem em que aparecem */
+const CASOS: CasoIdentificado[] = [
   { id: 'rinomodelacao-2', nome: 'Rinomodelação', categoria: 'facial', composto: 'rinomodelacao-2' },
   {
     id: 'labial-3',
@@ -57,6 +61,27 @@ export const CASOS_GALERIA: CasoIdentificado[] = [
     antes: 'preenchimento-labial-1-antes',
     depois: 'preenchimento-labial-1-depois',
   },
+  {
+    id: 'mandibula-frente',
+    nome: 'Preenchimento de mandíbula',
+    detalhe: 'Com bigode chinês e olheiras',
+    categoria: 'facial',
+    composto: 'mandibula-frente',
+  },
+  {
+    id: 'mandibula-perfil',
+    nome: 'Preenchimento de mandíbula',
+    detalhe: 'O mesmo caso, de perfil',
+    categoria: 'facial',
+    composto: 'mandibula-perfil',
+    galeria: false,
+  },
+  {
+    id: 'toxina-2',
+    nome: 'Toxina botulínica',
+    categoria: 'facial',
+    composto: 'toxina-botulinica-2',
+  },
   { id: 'rinomodelacao-1', nome: 'Rinomodelação', categoria: 'facial', composto: 'rinomodelacao-1' },
   {
     id: 'labial-4',
@@ -70,6 +95,12 @@ export const CASOS_GALERIA: CasoIdentificado[] = [
     nome: 'Preenchimento labial',
     categoria: 'facial',
     composto: 'preenchimento-labial-5',
+  },
+  {
+    id: 'labial-6',
+    nome: 'Preenchimento labial',
+    categoria: 'facial',
+    composto: 'preenchimento-labial-6',
   },
   {
     id: 'labial-2',
@@ -154,13 +185,18 @@ export const CASOS_GALERIA: CasoIdentificado[] = [
   },
 ];
 
+/** o que a galeria e a home mostram: um card por caso */
+export const CASOS_GALERIA = CASOS.filter((c) => c.galeria !== false);
+
 /** quais casos aparecem em cada procedimento, por id */
 const POR_PROCEDIMENTO: Record<string, string[]> = {
-  'preenchimento-labial': ['labial-3', 'labial-1', 'labial-4', 'labial-5', 'rino-labial', 'labial-2'],
+  'preenchimento-labial': ['labial-3', 'labial-1', 'labial-4', 'labial-5', 'labial-6', 'labial-2'],
   'harmonizacao-facial': ['harmonizacao-1', 'perfiloplastia', 'labial-1'],
+  'preenchimento-mandibular': ['mandibula-perfil', 'mandibula-frente'],
+  'bigode-chines': ['mandibula-frente'],
   perfiloplastia: ['perfiloplastia', 'harmonizacao-1'],
   rinomodelacao: ['rinomodelacao-2', 'rinomodelacao-1', 'rinomodelacao-3', 'rino-labial'],
-  'toxina-botulinica': ['toxina-pdo-1', 'toxina-pdo-2', 'toxina'],
+  'toxina-botulinica': ['toxina-2', 'toxina-pdo-1', 'toxina-pdo-2', 'toxina'],
   'fios-de-pdo': ['toxina-pdo-1', 'toxina-pdo-2'],
   'cicatrizes-de-acne': ['cicatrizes-acne'],
   'lipo-enzimatica': ['lipo'],
@@ -180,7 +216,7 @@ const POR_PROCEDIMENTO: Record<string, string[]> = {
 /** casos daquele procedimento, prontos para o componente AntesDepois */
 export function casosDoProcedimento(slug: string): Caso[] {
   return (POR_PROCEDIMENTO[slug] ?? [])
-    .map((id) => CASOS_GALERIA.find((c) => c.id === id))
+    .map((id) => CASOS.find((c) => c.id === id))
     .filter((c): c is CasoIdentificado => Boolean(c));
 }
 

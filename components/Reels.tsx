@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { REELS, type Reel } from '@/lib/videos';
+import { SITE } from '@/lib/site';
 
 /**
  * Reels — a trilha de vídeos verticais.
@@ -11,10 +12,10 @@ import { REELS, type Reel } from '@/lib/videos';
  * fica no controle da pessoa — nada toca áudio sozinho.
  */
 
-export function Reels({ claro = false }: { claro?: boolean }) {
+export function Reels({ claro = false, lista = REELS }: { claro?: boolean; lista?: Reel[] }) {
   return (
     <div className="flex gap-5 overflow-x-auto pb-4 -mx-6 px-6 md:mx-0 md:px-0 snap-x snap-mandatory">
-      {REELS.map((r) => (
+      {lista.map((r) => (
         <ReelCard key={r.arquivo} reel={r} claro={claro} />
       ))}
     </div>
@@ -65,12 +66,14 @@ function ReelCard({ reel, claro }: { reel: Reel; claro: boolean }) {
         <video
           ref={video}
           src={`/videos/${reel.arquivo}.mp4`}
+          poster={`/videos/${reel.arquivo}-poster.jpg`}
           className="h-full w-full max-w-full object-cover"
           muted
           loop
           playsInline
           preload="metadata"
         />
+        {!reel.semSom && (
         <button
           type="button"
           onClick={alternarSom}
@@ -99,9 +102,14 @@ function ReelCard({ reel, claro }: { reel: Reel; claro: boolean }) {
             </svg>
           )}
         </button>
+        )}
       </div>
       <figcaption className={`display text-[18px] mt-4 ${claro ? 'text-white' : ''}`}>
         {reel.titulo}
+        <span className={`font-sans text-[12px] leading-relaxed block mt-1.5 ${claro ? 'text-white/65' : 'text-tinta-3'}`}>
+          {reel.detalhe && <span className="block">{reel.detalhe}.</span>}
+          {SITE.nome}, {SITE.crbm}.{reel.categoria !== 'clinica' && ' Divulgação autorizada pelo usuário.'}
+        </span>
       </figcaption>
     </figure>
   );
