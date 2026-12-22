@@ -379,7 +379,7 @@ export default function Home() {
             </Reveal>
             <Reveal delay={120} className="grid grid-cols-2 gap-4">
               <Foto src="/images/clinica-fachada.jpg" alt="Fachada da clínica no Guarujá" className="aspect-[4/5]" />
-              <Foto src="/images/clinica-consultorio.jpg" alt="Sala de procedimento" className="aspect-[4/5] mt-10" />
+              <Foto src="/images/clinica-tablet.jpg" alt="Tablet com arte da clínica na mesa do consultório" className="aspect-[4/5] mt-10" />
             </Reveal>
           </div>
         </div>
