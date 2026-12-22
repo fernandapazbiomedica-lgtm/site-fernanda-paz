@@ -7,7 +7,7 @@ import {
   acharCategoria,
   porCategoria,
 } from '@/lib/procedimentos';
-import { Reveal, Pendente, CtaFaixa, Trilha, AvisoResultados } from '@/components/ui';
+import { Reveal, Pendente, CtaFaixa, Trilha } from '@/components/ui';
 import { Foto } from '@/components/Foto';
 import { imagemProcedimento, casosDoProcedimento } from '@/lib/imagens';
 import { Reels } from '@/components/Reels';
@@ -209,13 +209,10 @@ export default async function ProcedimentoPage({ params }: Props) {
               Ver galeria completa
             </Link>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-8 md:gap-6">
             {casosDoProcedimento(p.slug).map((caso, i) => (
               <AntesDepois key={`${caso.nome}-${i}`} caso={caso} claro className="aspect-[4/5]" />
             ))}
-          </div>
-          <div className="mt-8">
-            <AvisoResultados claro />
           </div>
         </div>
       </section>
@@ -228,9 +225,6 @@ export default async function ProcedimentoPage({ params }: Props) {
             O procedimento em <em className="italic">vídeo</em>
           </h2>
           <Reels lista={reelsDoProcedimento(p.slug)} />
-          <div className="mt-8">
-            <AvisoResultados />
-          </div>
         </section>
       )}
 

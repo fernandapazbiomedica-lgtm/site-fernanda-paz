@@ -7,7 +7,7 @@ import { MSG } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Quizzes',
   description:
-    'Três quizzes rápidos para entender seu tipo de pele e quais procedimentos faciais e corporais conversam com o seu caso. Clínica da Dra. Fernanda Paz, Guarujá.',
+    'Cinco quizzes sobre pele, rosto, corpo, cabelo e primeiro procedimento, para chegar à avaliação sabendo o que perguntar. Clínica da Dra. Fernanda Paz, Guarujá.',
   alternates: { canonical: '/quizzes' },
 };
 
@@ -23,8 +23,8 @@ export default function QuizzesPage() {
             <br />é um bom <em className="italic">começo</em>.
           </h1>
           <p className="corpo text-[17px] mt-8">
-            Poucas perguntas para você chegar na consulta sabendo o que perguntar. O que vale para o seu
-            caso, porém, sai da avaliação — não do quiz.
+            Dois minutos para você chegar na consulta sabendo o que perguntar. O que vale para o seu
+            caso, porém, sai da avaliação, não do quiz.
           </p>
         </div>
       </section>

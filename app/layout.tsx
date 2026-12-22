@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { Letreiro } from '@/components/Letreiro';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { BarraWhatsApp } from '@/components/ui';
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Pular para o conteúdo
         </a>
+        <Letreiro />
         <Header />
         <main id="conteudo">{children}</main>
         <Footer />

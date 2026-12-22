@@ -39,20 +39,48 @@ type CasoIdentificado = Caso & {
   galeria?: false;
 };
 
-/** todos os casos autorizados, na ordem em que aparecem */
+/**
+ * Todos os casos autorizados, na ordem em que aparecem. Os cinco primeiros
+ * abrem o carrossel da home e a galeria, em ordem escolhida pela clínica.
+ */
 const CASOS: CasoIdentificado[] = [
+  {
+    id: 'rino-labial',
+    nome: 'Rinomodelação e preenchimento labial',
+    categoria: 'facial',
+    composto: 'rinomodelacao-labial',
+  },
+  {
+    id: 'harmonizacao-1',
+    nome: 'Harmonização facial',
+    categoria: 'facial',
+    composto: 'harmonizacao-facial',
+  },
+  {
+    id: 'perfiloplastia',
+    nome: 'Perfiloplastia',
+    categoria: 'facial',
+    composto: 'harmonizacao-facial-2',
+  },
+  {
+    id: 'labial-2',
+    nome: 'Preenchimento labial',
+    categoria: 'facial',
+    antes: 'preenchimento-labial-2-antes',
+    depois: 'preenchimento-labial-2-depois',
+  },
+  {
+    id: 'toxina-2',
+    nome: 'Toxina botulínica',
+    categoria: 'facial',
+    composto: 'toxina-botulinica-2',
+  },
   { id: 'rinomodelacao-2', nome: 'Rinomodelação', categoria: 'facial', composto: 'rinomodelacao-2' },
   {
     id: 'labial-3',
     nome: 'Preenchimento labial',
     categoria: 'facial',
     composto: 'preenchimento-labial-3',
-  },
-  {
-    id: 'rino-labial',
-    nome: 'Rinomodelação e preenchimento labial',
-    categoria: 'facial',
-    composto: 'rinomodelacao-labial',
   },
   {
     id: 'labial-1',
@@ -76,12 +104,6 @@ const CASOS: CasoIdentificado[] = [
     composto: 'mandibula-perfil',
     galeria: false,
   },
-  {
-    id: 'toxina-2',
-    nome: 'Toxina botulínica',
-    categoria: 'facial',
-    composto: 'toxina-botulinica-2',
-  },
   { id: 'rinomodelacao-1', nome: 'Rinomodelação', categoria: 'facial', composto: 'rinomodelacao-1' },
   {
     id: 'labial-4',
@@ -101,25 +123,6 @@ const CASOS: CasoIdentificado[] = [
     nome: 'Preenchimento labial',
     categoria: 'facial',
     composto: 'preenchimento-labial-6',
-  },
-  {
-    id: 'labial-2',
-    nome: 'Preenchimento labial',
-    categoria: 'facial',
-    antes: 'preenchimento-labial-2-antes',
-    depois: 'preenchimento-labial-2-depois',
-  },
-  {
-    id: 'harmonizacao-1',
-    nome: 'Harmonização facial',
-    categoria: 'facial',
-    composto: 'harmonizacao-facial',
-  },
-  {
-    id: 'perfiloplastia',
-    nome: 'Perfiloplastia',
-    categoria: 'facial',
-    composto: 'harmonizacao-facial-2',
   },
   {
     id: 'toxina-pdo-1',

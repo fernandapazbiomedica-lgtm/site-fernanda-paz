@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { useRef, useState, useCallback } from 'react';
-import { SITE } from '@/lib/site';
 
 /**
  * AntesDepois — um caso, uma moldura.
@@ -31,21 +30,16 @@ export type Caso = {
   detalhe?: string;
 };
 
-/**
- * Legenda obrigatória do caso. O Código de Ética do Biomédico (Res. CFBM
- * 330/2020, art. 10) pede a informação de divulgação autorizada na legenda de
- * cada antes e depois, por isso ela acompanha a imagem e não só o rodapé.
- */
+/** Só o que identifica o caso. O aviso sobre as imagens fica no rodapé, por decisão da clínica. */
 function Legenda({ nome, detalhe, claro }: { nome: string; detalhe?: string; claro: boolean }) {
   return (
-    <figcaption className="mt-5">
-      <span className="display text-[21px] block">{nome}</span>
+    <figcaption className="mt-3 md:mt-5">
+      <span className="display block text-[17px] leading-snug md:text-[21px]">{nome}</span>
       {detalhe && (
-        <span className={`text-[13.5px] block mt-1 ${claro ? 'text-white/75' : 'text-tinta-2'}`}>{detalhe}</span>
+        <span className={`mt-1 block text-[12.5px] md:text-[13.5px] ${claro ? 'text-white/75' : 'text-tinta-2'}`}>
+          {detalhe}
+        </span>
       )}
-      <span className={`text-[12px] leading-relaxed block mt-1.5 ${claro ? 'text-white/65' : 'text-tinta-3'}`}>
-        {SITE.nome}, {SITE.crbm}. Divulgação autorizada pelo usuário.
-      </span>
     </figcaption>
   );
 }

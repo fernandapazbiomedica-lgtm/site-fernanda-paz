@@ -72,18 +72,67 @@
     @apply border-t border-dotted border-linha;
   }
 
-  /* ——— botões ——— */
+  /* ——— botões ———
+     Três camadas de resposta, todas discretas: a cor sobe de baixo para cima
+     (::before), um reflexo atravessa (::after) e o botão afunda no toque.
+     O hover só existe onde há mouse de verdade; no celular ele ficaria preso
+     depois do toque. */
+  .btn,
+  .btn-linha,
+  .btn-claro {
+    @apply rotulo relative isolate inline-flex min-h-[46px] items-center justify-center gap-2 overflow-hidden px-6 py-3.5
+           transition-[color,border-color,transform] duration-500 ease-suave active:scale-[0.97];
+    -webkit-tap-highlight-color: transparent;
+  }
   .btn {
-    @apply rotulo inline-flex items-center gap-2 bg-roxo px-6 py-3.5 text-white
-           transition-colors duration-300 ease-suave hover:bg-violeta;
+    @apply bg-roxo text-white;
   }
   .btn-linha {
-    @apply rotulo inline-flex items-center gap-2 border border-current px-6 py-3.5
-           text-tinta transition-colors duration-300 ease-suave hover:text-roxo;
+    @apply border border-current text-tinta;
   }
   .btn-claro {
-    @apply rotulo inline-flex items-center gap-2 border border-white/35 px-6 py-3.5
-           text-white transition-colors duration-300 ease-suave hover:border-white;
+    @apply border border-white/35 text-white;
+  }
+  .btn::before,
+  .btn-linha::before,
+  .btn-claro::before {
+    content: '';
+    @apply absolute inset-0 -z-10 origin-bottom scale-y-0 transition-transform duration-500 ease-suave;
+    background: var(--btn-cheio, #6d0a9b);
+  }
+  .btn-linha::before {
+    --btn-cheio: #8b0fc4;
+  }
+  .btn-claro::before {
+    --btn-cheio: #ffffff;
+  }
+  .btn.bg-white::before {
+    --btn-cheio: #c9aec4;
+  }
+  .btn::after {
+    content: '';
+    @apply pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  }
+  @media (hover: hover) {
+    .btn:hover::before,
+    .btn-linha:hover::before,
+    .btn-claro:hover::before {
+      @apply scale-y-100;
+    }
+    .btn:hover::after {
+      animation: reflexo 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-linha:hover {
+      @apply border-roxo text-white;
+    }
+    .btn-claro:hover {
+      @apply border-white text-ameixa;
+    }
+  }
+  .btn:disabled::before,
+  .btn:disabled::after {
+    display: none;
   }
 
   /* ——— container ——— */
@@ -110,23 +159,26 @@
 /* reveal on scroll */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(32px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.visivel {
   opacity: 1;
   transform: none;
 }
 
-/* scrollbar do carrossel de resultados */
+/* carrossel (components/Trilho): a barra nativa sai, porque há uma própria */
+.trilho {
+  scrollbar-width: none;
+  scroll-padding-inline: 1.5rem; /* o primeiro item respeita a margem da página */
+}
 .trilho::-webkit-scrollbar {
-  height: 2px;
+  display: none;
 }
-.trilho::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.12);
-}
-.trilho::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.45);
+@media (min-width: 768px) {
+  .trilho {
+    scroll-padding-inline: 0;
+  }
 }
 
 /* variáveis de fonte — definidas aqui porque as famílias vêm por <link> */
@@ -134,4 +186,144 @@
   --font-display: 'Playfair Display';
   --font-sans: 'Manrope';
   --font-script: 'Sacramento';
+}
+
+/* ——— movimento ——— */
+@keyframes reflexo {
+  to {
+    left: 130%;
+  }
+}
+@keyframes letreiro {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes aurora {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6%, 5%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes linha-sobe {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes deriva {
+  from {
+    transform: scale(1.14) translateY(-4%);
+  }
+  to {
+    transform: scale(1.14) translateY(4%);
+  }
+}
+@keyframes ler {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* cada pergunta entra deslizando de leve, na direção da leitura */
+@keyframes passo {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.quiz-passo {
+  animation: passo 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.letreiro {
+  overflow: hidden;
+}
+.letreiro-fita {
+  display: flex;
+  width: max-content;
+  animation: letreiro 110s linear infinite;
+}
+.letreiro:hover .letreiro-fita,
+.letreiro:focus-within .letreiro-fita {
+  animation-play-state: paused;
+}
+
+/* título que sobe linha a linha, de trás de uma borda invisível */
+.linha-titulo {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.24em;
+}
+.linha-titulo > span {
+  display: block;
+  animation: linha-sobe 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aurora {
+  animation: aurora 16s ease-in-out infinite;
+}
+
+/* foto dentro de link: aproxima devagar no hover */
+.foto-viva img {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .group:hover .foto-viva img {
+    transform: scale(1.05);
+  }
+  .group:hover .spark {
+    transform: rotate(90deg);
+  }
+}
+.spark {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* profundidade e progresso de leitura ligados à rolagem. Onde o navegador
+   ainda não conhece animation-timeline, a página fica parada e correta. */
+.progresso-leitura {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  .deriva img {
+    animation: deriva linear both;
+    animation-timeline: view();
+  }
+  .progresso-leitura {
+    display: block;
+    transform-origin: left;
+    animation: ler linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letreiro {
+    overflow-x: auto;
+  }
+  .letreiro-fita,
+  .aurora,
+  .deriva img {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }

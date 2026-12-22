@@ -66,17 +66,25 @@ export const REELS: Reel[] = [
   },
 ];
 
-/** o hero abre com os vídeos que têm trilha, para o botão de som sempre funcionar */
-export const REELS_HERO = REELS.filter((r) => !r.semSom);
+/** Mostra a agulha, então fica fora da trilha de vídeos: só no banner e na página do tratamento. */
+const VASINHOS: Reel = {
+  arquivo: 'reel-vasinhos',
+  titulo: 'Aplicação nos vasinhos',
+  categoria: 'vascular',
+  semSom: true,
+};
 
-/**
- * Vídeos que aparecem só na página do procedimento. O de vasinhos mostra a
- * agulha: serve a quem já procura o tratamento, não a quem passeia pela home.
- */
+/** Sequência do banner da home: abre com a harmonização e emenda nos mais novos. */
+const NOVOS = ['reel-harmonizacao-completa', 'reel-rinomodelacao-labial'];
+export const REELS_HERO: Reel[] = [
+  REELS[0],
+  ...REELS.filter((r) => NOVOS.includes(r.arquivo)),
+  VASINHOS,
+  ...REELS.slice(1).filter((r) => !NOVOS.includes(r.arquivo)),
+];
+
 const POR_PROCEDIMENTO: Record<string, Reel[]> = {
-  'tratamento-de-vasinhos': [
-    { arquivo: 'reel-vasinhos', titulo: 'Aplicação nos vasinhos', categoria: 'vascular', semSom: true },
-  ],
+  'tratamento-de-vasinhos': [VASINHOS],
   rinomodelacao: REELS.filter((r) =>
     ['reel-rinomodelacao-labial', 'reel-harmonizacao-completa'].includes(r.arquivo),
   ),

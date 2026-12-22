@@ -31,7 +31,7 @@ export function Foto({
   const fundo = modo === 'contain' ? (claro ? 'bg-white/[0.04]' : 'bg-malva-nevoa') : '';
 
   return (
-    <div className={`relative overflow-hidden ${fundo} ${className}`}>
+    <div className={`foto-viva relative overflow-hidden ${fundo} ${className}`}>
       <Image
         src={src}
         alt={alt}

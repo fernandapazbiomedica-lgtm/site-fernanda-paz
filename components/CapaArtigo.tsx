@@ -46,7 +46,7 @@ export function CapaArtigo({
 }) {
   if (imagem) {
     return (
-      <div className={`relative overflow-hidden bg-malva-nevoa ${className}`}>
+      <div className={`foto-viva relative overflow-hidden bg-malva-nevoa ${className}`}>
         <Image
           src={imagem}
           alt={titulo}

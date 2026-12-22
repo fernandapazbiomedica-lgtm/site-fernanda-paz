@@ -12,6 +12,7 @@ const LINKS = [
   { href: '/procedimentos', label: 'Procedimentos', painel: true },
   { href: '/quizzes', label: 'Quizzes' },
   { href: '/resultados', label: 'Resultados' },
+  { href: '/instagram', label: 'Instagram' },
   { href: '/blog', label: 'Blog' },
   { href: '/contato', label: 'Contato' },
 ];
@@ -23,7 +24,7 @@ export default function Header() {
   const pathname = usePathname();
 
   /** rotas cujo topo é escuro — o header precisa inverter enquanto não rolou */
-  const TOPO_ESCURO = ['/', '/resultados'];
+  const TOPO_ESCURO = ['/', '/resultados', '/instagram'];
   const invertido = TOPO_ESCURO.includes(pathname) && !solido && !menu;
 
   useEffect(() => {
@@ -44,7 +45,7 @@ export default function Header() {
       }`}
       onMouseLeave={() => setPainel(false)}
     >
-      <div className="wrap flex items-center gap-8 py-5">
+      <div className="wrap flex h-[73px] items-center gap-8">
         <Link
           href="/"
           className={`display text-xl tracking-tight shrink-0 transition-colors ${invertido ? 'text-white' : ''}`}
@@ -54,7 +55,7 @@ export default function Header() {
         </Link>
 
         {/* desktop */}
-        <nav className="ml-auto hidden lg:flex items-center gap-7">
+        <nav className="ml-auto hidden lg:flex items-center gap-5 xl:gap-7">
           {LINKS.slice(1).map((l) =>
             l.painel ? (
               <button
@@ -93,7 +94,7 @@ export default function Header() {
 
         {/* mobile toggle */}
         <button
-          className="ml-auto lg:hidden flex flex-col gap-[5px] p-2 -mr-2"
+          className="ml-auto lg:hidden flex flex-col h-11 w-11 items-center justify-center gap-[5px] -mr-2"
           onClick={() => setMenu((v) => !v)}
           aria-label={menu ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={menu}
@@ -103,6 +104,8 @@ export default function Header() {
           <span className={`block h-[1.5px] w-6 transition-transform duration-300 ${invertido ? 'bg-white' : 'bg-tinta'} ${menu ? '-translate-y-[6.5px] -rotate-45' : ''}`} />
         </button>
       </div>
+
+      <div aria-hidden className="progresso-leitura absolute inset-x-0 bottom-0 h-[2px] bg-roxo" />
 
       {/* painel de procedimentos — desktop */}
       {painel && (
@@ -142,7 +145,7 @@ export default function Header() {
 
       {/* menu mobile */}
       {menu && (
-        <div className="lg:hidden fixed inset-x-0 top-full bottom-0 bg-papel overflow-y-auto">
+        <div className="lg:hidden absolute inset-x-0 top-full h-[calc(100dvh-73px)] overflow-y-auto overscroll-contain bg-papel pb-24">
           <div className="wrap py-8">
             {LINKS.map((l) => (
               <Link

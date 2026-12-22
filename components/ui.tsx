@@ -331,15 +331,4 @@ export function Trilha({
   );
 }
 
-/* ——————————————————————————— aviso legal de resultados */
-export function AvisoResultados({ claro = false }: { claro?: boolean }) {
-  return (
-    <p className={`text-[12px] leading-relaxed max-w-lg ${claro ? 'text-white/65' : 'text-tinta-3'}`}>
-      Casos reais de {SITE.nome}, {SITE.papel}, {SITE.crbm}. Divulgação autorizada pelo usuário. Esta imagem não
-      representa, em hipótese alguma, garantia de resultado: ele varia conforme as características de cada pessoa, o
-      número de sessões e a adesão ao protocolo indicado.
-    </p>
-  );
-}
-
 export { SITE, wa, MSG };

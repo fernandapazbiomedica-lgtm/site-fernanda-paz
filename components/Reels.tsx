@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { Trilho } from '@/components/Trilho';
 import { REELS, type Reel } from '@/lib/videos';
-import { SITE } from '@/lib/site';
 
 /**
  * Reels — a trilha de vídeos verticais.
@@ -14,11 +14,11 @@ import { SITE } from '@/lib/site';
 
 export function Reels({ claro = false, lista = REELS }: { claro?: boolean; lista?: Reel[] }) {
   return (
-    <div className="flex gap-5 overflow-x-auto pb-4 -mx-6 px-6 md:mx-0 md:px-0 snap-x snap-mandatory">
+    <Trilho claro={claro} rotulo="Vídeos de procedimentos">
       {lista.map((r) => (
         <ReelCard key={r.arquivo} reel={r} claro={claro} />
       ))}
-    </div>
+    </Trilho>
   );
 }
 
@@ -57,7 +57,7 @@ function ReelCard({ reel, claro }: { reel: Reel; claro: boolean }) {
   };
 
   return (
-    <figure className="shrink-0 w-[248px] md:w-[280px] snap-start">
+    <figure className="shrink-0 w-[62vw] max-w-[248px] md:w-[280px] md:max-w-none snap-start">
       <div
         className={`relative aspect-[9/16] overflow-hidden ${
           claro ? 'bg-white/[0.04]' : 'bg-malva-nevoa'
@@ -78,7 +78,7 @@ function ReelCard({ reel, claro }: { reel: Reel; claro: boolean }) {
           type="button"
           onClick={alternarSom}
           aria-label={comSom ? 'Desligar som' : 'Ligar som'}
-          className="absolute bottom-3 right-3 h-9 w-9 rounded-full bg-black/50 backdrop-blur grid place-items-center text-white transition hover:bg-black/70"
+          className="absolute bottom-2 right-2 h-11 w-11 rounded-full bg-black/50 backdrop-blur grid place-items-center text-white transition hover:bg-black/70"
         >
           {comSom ? (
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
@@ -106,10 +106,11 @@ function ReelCard({ reel, claro }: { reel: Reel; claro: boolean }) {
       </div>
       <figcaption className={`display text-[18px] mt-4 ${claro ? 'text-white' : ''}`}>
         {reel.titulo}
-        <span className={`font-sans text-[12px] leading-relaxed block mt-1.5 ${claro ? 'text-white/65' : 'text-tinta-3'}`}>
-          {reel.detalhe && <span className="block">{reel.detalhe}.</span>}
-          {SITE.nome}, {SITE.crbm}.{reel.categoria !== 'clinica' && ' Divulgação autorizada pelo usuário.'}
-        </span>
+        {reel.detalhe && (
+          <span className={`mt-1 block font-sans text-[13px] leading-snug ${claro ? 'text-white/75' : 'text-tinta-2'}`}>
+            {reel.detalhe}
+          </span>
+        )}
       </figcaption>
     </figure>
   );

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { CATEGORIAS } from '@/lib/procedimentos';
-import { CtaFaixa, Trilha, AvisoResultados } from '@/components/ui';
+import { CtaFaixa, Trilha } from '@/components/ui';
 import { GaleriaCasos } from '@/components/GaleriaCasos';
 import { Reels } from '@/components/Reels';
 import { SITE, MSG } from '@/lib/site';
@@ -45,14 +45,6 @@ export default function Resultados() {
             etapa leva.
           </p>
           <Reels />
-        </div>
-
-        <div className="mt-16 border-t border-linha pt-8">
-          <AvisoResultados />
-          <p className="text-[12px] text-tinta-3 mt-4 max-w-lg leading-relaxed">
-            Nenhuma imagem é publicada sem termo de autorização de uso assinado pela paciente, em
-            conformidade com as normas do conselho profissional.
-          </p>
         </div>
       </section>
 

@@ -45,8 +45,8 @@ export function GaleriaCasos({ categorias }: { categorias: { slug: string; nome:
         </div>
       </div>
 
-      <div className="wrap pt-20 md:pt-24">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14">
+      <div className="wrap pt-10 md:pt-24">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-9 md:gap-x-6 md:gap-y-14">
           {casos.map((c, i) => (
             <Reveal key={c.id} delay={(i % 3) * 80}>
               <div className={i % 3 === 1 ? 'lg:mt-10' : ''}>

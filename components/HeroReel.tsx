@@ -81,6 +81,7 @@ export function HeroReel({ className = '' }: { className?: string }) {
           <p className="display text-[19px] text-white mt-1">{reel.titulo}</p>
         </div>
 
+        {!reel.semSom && (
         <button
           type="button"
           onClick={alternarSom}
@@ -109,6 +110,7 @@ export function HeroReel({ className = '' }: { className?: string }) {
             </svg>
           )}
         </button>
+        )}
       </div>
 
       {/* marcadores de qual reel está tocando.
@@ -123,7 +125,7 @@ export function HeroReel({ className = '' }: { className?: string }) {
             onClick={() => setAtual(i)}
             aria-label={`Ver ${r.titulo}`}
             aria-current={i === atual}
-            className="group grid h-11 w-6 place-items-center"
+            className="group grid h-11 w-7 place-items-center"
           >
             <span
               className={`h-1 rounded-full transition-all ${

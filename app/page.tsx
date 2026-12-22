@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { CATEGORIAS, porCategoria } from '@/lib/procedimentos';
 import { SITE, wa, MSG } from '@/lib/site';
-import { Reveal, Pendente, Media, CtaFaixa, TextoArco, AvisoResultados, FaixaInstagram } from '@/components/ui';
+import { Trilho } from '@/components/Trilho';
+import { Reveal, Pendente, Media, CtaFaixa, TextoArco, FaixaInstagram } from '@/components/ui';
 import { AntesDepois } from '@/components/AntesDepois';
 import { Reels } from '@/components/Reels';
 import { CASOS_GALERIA } from '@/lib/imagens';
@@ -27,23 +28,29 @@ export default function Home() {
       {/* ——————————————————————— 01 · HERO (escuro) */}
       <section className="relative overflow-hidden bg-ameixa text-white -mt-[73px] pt-[73px]">
         <div
-          className="absolute inset-0"
+          aria-hidden
+          className="aurora absolute -inset-[15%]"
           style={{
             background:
-              'radial-gradient(85% 70% at 90% -5%, rgba(139,15,196,0.42) 0%, transparent 62%), radial-gradient(65% 55% at -5% 105%, rgba(168,85,247,0.16) 0%, transparent 58%)',
+              'radial-gradient(60% 55% at 82% 10%, rgba(139,15,196,0.45) 0%, transparent 62%), radial-gradient(50% 45% at 8% 92%, rgba(168,85,247,0.2) 0%, transparent 58%)',
           }}
         />
-        <div className="wrap relative grid lg:grid-cols-[1fr_0.85fr] gap-10 lg:gap-16 items-end pt-16 pb-16 lg:pt-24 lg:pb-24 [&>*]:min-w-0">
+        <div className="wrap relative grid lg:grid-cols-[1fr_0.85fr] gap-9 lg:gap-16 items-end pt-2 pb-16 lg:pt-20 lg:pb-24 [&>*]:min-w-0">
           <div className="animate-surgir">
             <p className="eyebrow text-malva flex items-center gap-2.5">
               <span className="spark text-malva">✦</span> {SITE.papel}
             </p>
-            <h1 className="display text-d1 text-white mt-7">
-              Sua melhor versão
-              <br />
-              começa com um <em className="italic">plano</em>.
+            <h1 className="display text-d1 text-white mt-5 lg:mt-7">
+              <span className="linha-titulo">
+                <span>Sua melhor versão</span>
+              </span>
+              <span className="linha-titulo">
+                <span style={{ animationDelay: '0.14s' }}>
+                  começa com um <em className="italic">plano</em>.
+                </span>
+              </span>
             </h1>
-            <p className="text-[17px] text-white/70 mt-8 max-w-md">
+            <p className="text-[17px] text-white/70 mt-6 lg:mt-8 max-w-md">
               Harmonização facial, estética avançada e rejuvenescimento conduzidos a partir do estudo do seu
               rosto, não de um protocolo pronto.
             </p>
@@ -74,8 +81,8 @@ export default function Home() {
               min-w-0: item de grid não encolhe abaixo da largura nativa do vídeo
               por padrão, e o vídeo tem 720px. Sem isso a coluna estica para 720
               e leva a página inteira junto no celular. */}
-          <div className="relative min-w-0 lg:-mr-10 xl:-mr-20">
-            <HeroReel className="aspect-[3/4] w-full" />
+          <div className="relative order-first min-w-0 -mx-6 md:mx-0 lg:order-none lg:-mr-10 xl:-mr-20">
+            <HeroReel className="aspect-[4/5] max-h-[62svh] w-full md:max-h-none lg:aspect-[3/4]" />
           </div>
         </div>
       </section>
@@ -117,17 +124,13 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="trilho flex gap-6 overflow-x-auto pb-6 -mx-6 px-6 md:mx-0 md:px-0 snap-x">
-            {CASOS_GALERIA.slice(0, 6).map((caso, i) => (
-              <div key={`${caso.nome}-${i}`} className="shrink-0 w-[248px] md:w-[290px] snap-start">
+          <Trilho claro rotulo="Casos de antes e depois">
+            {CASOS_GALERIA.slice(0, 10).map((caso, i) => (
+              <div key={`${caso.nome}-${i}`} className="shrink-0 w-[72vw] max-w-[290px] md:w-[290px] snap-start">
                 <AntesDepois caso={caso} claro className="aspect-[4/5] w-full" />
               </div>
             ))}
-          </div>
-
-          <div className="mt-10">
-            <AvisoResultados claro />
-          </div>
+          </Trilho>
         </div>
       </section>
 
@@ -140,7 +143,7 @@ export default function Home() {
           </h2>
         </div>
 
-        <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-8 md:gap-y-14 lg:grid-cols-4">
           {CATEGORIAS.slice(0, 4).map((c, i) => (
             <Reveal key={c.slug} delay={i * 90} className={i % 2 === 1 ? 'lg:mt-16' : ''}>
               <Link href={`/procedimentos/${c.slug}`} className="group block">
@@ -149,16 +152,16 @@ export default function Home() {
                   alt={`Procedimentos ${c.nome.toLowerCase()}, Dra. Fernanda Paz`}
                   className="aspect-[4/5]"
                 />
-                <h3 className="display text-3xl mt-6 group-hover:text-roxo transition-colors">{c.nome}</h3>
+                <h3 className="display text-[23px] mt-4 md:mt-6 md:text-3xl group-hover:text-roxo transition-colors">{c.nome}</h3>
                 <p className="text-[13.5px] italic text-tinta-3 mt-1">{c.conceito}</p>
-                <ul className="mt-5 space-y-1.5">
+                <ul className="mt-5 hidden space-y-1.5 md:block">
                   {porCategoria(c.slug).slice(0, 5).map((p) => (
                     <li key={p.slug} className="text-[13.5px] text-tinta-2">
                       {p.nome}
                     </li>
                   ))}
                 </ul>
-                <span className="rotulo text-roxo mt-5 inline-flex items-center gap-2">
+                <span className="rotulo text-roxo mt-3 md:mt-5 inline-flex items-center gap-2">
                   Ver todos <span className="spark text-[10px]">✦</span>
                 </span>
               </Link>
@@ -186,7 +189,7 @@ export default function Home() {
                 key={q.semente}
                 imagem={q.imagem}
                 titulo={q.semente}
-                className="aspect-[4/5] w-full"
+                className="deriva aspect-[4/5] w-full"
               />
             ))}
           </div>
@@ -236,7 +239,7 @@ export default function Home() {
               <CapaArtigo
                 imagem="/images/detalhe-macro.jpg"
                 titulo="Detalhe de textura de pele"
-                className="aspect-square w-full"
+                className="deriva aspect-square w-full"
               />
             </Reveal>
           </div>

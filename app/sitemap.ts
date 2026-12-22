@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/sobre`, lastModified: agora, changeFrequency: 'yearly', priority: 0.7 },
     { url: `${SITE.url}/resultados`, lastModified: agora, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE.url}/blog`, lastModified: agora, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${SITE.url}/instagram`, lastModified: agora, changeFrequency: 'daily', priority: 0.6 },
     { url: `${SITE.url}/quizzes`, lastModified: agora, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE.url}/contato`, lastModified: agora, changeFrequency: 'yearly', priority: 0.6 },
   ];
