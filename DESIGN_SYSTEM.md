@@ -145,5 +145,8 @@ Grades de categoria e de resultados usam **deslocamento vertical** entre colunas
 ## 6. Acessibilidade
 - Foco visível em roxo com offset de 3px.
 - `prefers-reduced-motion` desliga todas as animações.
+- Efeitos: o desenho fica em `globals.css` e a posição do cursor e a velocidade da
+  rolagem em `components/Movimento.tsx`. Seção com efeito de rolagem usa
+  `overflow-clip`, nunca `overflow-hidden`, que congela o `view()`.
 - Link "pular para o conteúdo" antes do header.
 - Contraste conferido em ambos os fundos (papel e ameixa).

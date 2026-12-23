@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <>
       {/* ——————————————————————— 01 · HERO (escuro) */}
-      <section className="relative overflow-hidden bg-ameixa text-white -mt-[73px] pt-[73px]">
+      <section className="relative overflow-clip bg-ameixa text-white -mt-[73px] pt-[73px]">
         <div
           aria-hidden
           className="aurora absolute -inset-[15%]"
@@ -36,7 +36,7 @@ export default function Home() {
           }}
         />
         <div className="wrap relative grid lg:grid-cols-[1fr_0.85fr] gap-9 lg:gap-16 items-end pt-2 pb-16 lg:pt-20 lg:pb-24 [&>*]:min-w-0">
-          <div className="animate-surgir">
+          <div className="hero-texto animate-surgir">
             <p className="eyebrow text-malva flex items-center gap-2.5">
               <span className="spark text-malva">✦</span> {SITE.papel}
             </p>
@@ -81,7 +81,7 @@ export default function Home() {
               min-w-0: item de grid não encolhe abaixo da largura nativa do vídeo
               por padrão, e o vídeo tem 720px. Sem isso a coluna estica para 720
               e leva a página inteira junto no celular. */}
-          <div className="relative order-first min-w-0 -mx-6 md:mx-0 lg:order-none lg:-mr-10 xl:-mr-20">
+          <div className="hero-video relative order-first min-w-0 -mx-6 md:mx-0 lg:order-none lg:-mr-10 xl:-mr-20">
             <HeroReel className="aspect-[4/5] max-h-[62svh] w-full md:max-h-none lg:aspect-[3/4]" />
           </div>
         </div>
@@ -110,7 +110,7 @@ export default function Home() {
       {/* ——————————————————————— 03 · ANTES E DEPOIS (fundo ameixa)
           Vem antes das categorias: o resultado é o que a pessoa procura primeiro,
           e é ele que dá contexto para a lista de procedimentos logo abaixo. */}
-      <section className="bg-ameixa text-white overflow-hidden">
+      <section className="bg-ameixa text-white overflow-clip">
         <div className="wrap py-24 md:py-32">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
@@ -288,7 +288,7 @@ export default function Home() {
       </section>
 
       {/* ——————————————————————— 08 · REELS (fundo ameixa) */}
-      <section className="bg-ameixa text-white overflow-hidden">
+      <section className="bg-ameixa text-white overflow-clip">
         <div className="wrap py-24 md:py-32">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>

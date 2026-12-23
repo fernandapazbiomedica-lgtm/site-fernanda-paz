@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { Movimento } from '@/components/Movimento';
 import { Letreiro } from '@/components/Letreiro';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="conteudo">{children}</main>
         <Footer />
         <BarraWhatsApp />
+        <Movimento />
       </body>
     </html>
   );

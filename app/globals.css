@@ -73,15 +73,17 @@
   }
 
   /* ——— botões ———
-     Três camadas de resposta, todas discretas: a cor sobe de baixo para cima
-     (::before), um reflexo atravessa (::after) e o botão afunda no toque.
-     O hover só existe onde há mouse de verdade; no celular ele ficaria preso
-     depois do toque. */
+     A cor nasce onde o cursor entra (ou onde o dedo toca) e se abre em círculo
+     até cobrir o botão; com mouse, ele ainda acompanha de leve o cursor. As
+     posições --x, --y, --mx e --my vêm de components/Movimento. */
   .btn,
   .btn-linha,
   .btn-claro {
     @apply rotulo relative isolate inline-flex min-h-[46px] items-center justify-center gap-2 overflow-hidden px-6 py-3.5
-           transition-[color,border-color,transform] duration-500 ease-suave active:scale-[0.97];
+           active:scale-[0.97];
+    translate: var(--mx, 0) var(--my, 0);
+    transition: color 0.4s, border-color 0.4s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     -webkit-tap-highlight-color: transparent;
   }
   .btn {
@@ -97,8 +99,10 @@
   .btn-linha::before,
   .btn-claro::before {
     content: '';
-    @apply absolute inset-0 -z-10 origin-bottom scale-y-0 transition-transform duration-500 ease-suave;
+    @apply absolute inset-0 -z-10;
     background: var(--btn-cheio, #6d0a9b);
+    clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+    transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn-linha::before {
     --btn-cheio: #8b0fc4;
@@ -109,19 +113,27 @@
   .btn.bg-white::before {
     --btn-cheio: #c9aec4;
   }
-  .btn::after {
-    content: '';
-    @apply pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  .btn[data-toque]::before,
+  .btn-linha[data-toque]::before,
+  .btn-claro[data-toque]::before,
+  .btn:focus-visible::before,
+  .btn-linha:focus-visible::before,
+  .btn-claro:focus-visible::before {
+    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+  }
+  .btn-linha[data-toque],
+  .btn-linha:focus-visible {
+    @apply border-roxo text-white;
+  }
+  .btn-claro[data-toque],
+  .btn-claro:focus-visible {
+    @apply border-white text-ameixa;
   }
   @media (hover: hover) {
     .btn:hover::before,
     .btn-linha:hover::before,
     .btn-claro:hover::before {
-      @apply scale-y-100;
-    }
-    .btn:hover::after {
-      animation: reflexo 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
     }
     .btn-linha:hover {
       @apply border-roxo text-white;
@@ -130,8 +142,7 @@
       @apply border-white text-ameixa;
     }
   }
-  .btn:disabled::before,
-  .btn:disabled::after {
+  .btn:disabled::before {
     display: none;
   }
 
@@ -189,11 +200,6 @@
 }
 
 /* ——— movimento ——— */
-@keyframes reflexo {
-  to {
-    left: 130%;
-  }
-}
 @keyframes letreiro {
   to {
     transform: translateX(-50%);
@@ -220,10 +226,10 @@
 }
 @keyframes deriva {
   from {
-    transform: scale(1.14) translateY(-4%);
+    transform: scale(1.18) translateY(-6%);
   }
   to {
-    transform: scale(1.14) translateY(4%);
+    transform: scale(1.18) translateY(6%);
   }
 }
 @keyframes ler {
@@ -279,31 +285,162 @@
   animation: aurora 16s ease-in-out infinite;
 }
 
-/* foto dentro de link: aproxima devagar no hover */
-.foto-viva img {
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+/* foto dentro de link: inclina na direção do cursor e aproxima */
+.foto-viva {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
-@media (hover: hover) {
-  .group:hover .foto-viva img {
-    transform: scale(1.05);
-  }
-  .group:hover .spark {
-    transform: rotate(90deg);
-  }
+.foto-viva img {
+  transition: scale 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .spark {
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
+@media (hover: hover) {
+  .group:hover .foto-viva img {
+    scale: 1.06;
+  }
+  .group:hover .spark {
+    transform: rotate(90deg);
+  }
 
-/* profundidade e progresso de leitura ligados à rolagem. Onde o navegador
-   ainda não conhece animation-timeline, a página fica parada e correta. */
+  /* luz violeta que segue o cursor nas seções escuras */
+  section.bg-ameixa {
+    position: relative;
+  }
+  section.bg-ameixa::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    background: radial-gradient(
+      420px circle at var(--luz-x, 50%) var(--luz-y, 50%),
+      rgba(168, 85, 247, 0.16),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  section.bg-ameixa:hover::after {
+    opacity: 1;
+  }
+}
+
+/* troca de página. Sem "forwards": o preenchimento prenderia o modal do quiz
+   abaixo do cabeçalho. */
+@keyframes pagina {
+  from {
+    opacity: 0;
+  }
+}
+[data-navegou] .pagina {
+  animation: pagina 0.5s ease-out;
+}
+
+/* celular: o texto do topo sobe por cima do vídeo, que fica parado atrás */
+@media (max-width: 1023px) {
+  .hero-video {
+    position: sticky;
+    top: 0;
+  }
+  .hero-texto {
+    position: relative;
+    z-index: 1;
+    margin-inline: -1.5rem;
+    padding: 1.75rem 1.5rem 0;
+    margin-top: -2.25rem;
+    background: #0d0911;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-texto {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+/* ——— efeitos ligados à rolagem ———
+   Só CSS, fora da thread principal. O estado sem animação é sempre o final: em
+   navegador que não conhece animation-timeline a página fica parada e correta.
+   Atenção: overflow-hidden vira área de rolagem e congela o view(); nas seções
+   que contêm estes efeitos use overflow-clip. */
+@keyframes acende {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes cortina {
+  from {
+    clip-path: inset(16% 9% 0 9%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes hero-sai {
+  to {
+    transform: translateY(90px);
+    opacity: 0.15;
+  }
+}
+@keyframes hero-video {
+  to {
+    transform: translateY(50px) scale(1.05);
+  }
+}
 .progresso-leitura {
   display: none;
 }
 @supports (animation-timeline: view()) {
-  .deriva img {
-    animation: deriva linear both;
-    animation-timeline: view();
+  @media (prefers-reduced-motion: no-preference) {
+    /* o título acende da esquerda para a direita conforme entra */
+    h2.text-d2 {
+      padding-bottom: 0.16em; /* a perna do g e do j também precisa de fundo */
+      background-image: linear-gradient(
+        100deg,
+        currentColor 42%,
+        color-mix(in srgb, currentColor 18%, transparent) 58%
+      );
+      background-size: 240% 100%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: acende linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+    .foto-viva {
+      animation: cortina linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    /* a foto é a referência: o próprio quadro corta a imagem e, por isso,
+       view() dentro dele nunca andaria */
+    .deriva {
+      view-timeline-name: --foto;
+    }
+    .deriva img {
+      animation: deriva linear both;
+      animation-timeline: --foto;
+    }
+    @media (min-width: 1024px) {
+      .hero-texto {
+        animation: hero-sai linear both;
+        /* só começa a sumir quando já está saindo pelo topo: os botões ficam
+           inteiros enquanto dá para clicar neles */
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+      .hero-video {
+        animation: hero-video linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+    }
   }
   .progresso-leitura {
     display: block;
@@ -319,7 +456,7 @@
   }
   .letreiro-fita,
   .aurora,
-  .deriva img {
+  [data-navegou] .pagina {
     animation: none !important;
   }
   .reveal {
