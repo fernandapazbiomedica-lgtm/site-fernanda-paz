@@ -6,9 +6,9 @@ import { CapaArtigo } from '@/components/CapaArtigo';
 import { MSG } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Dúvidas reais sobre estética, respondidas',
+  title: 'Blog de estética no Guarujá: dúvidas reais, respondidas',
   description:
-    'Artigos sobre harmonização facial, toxina botulínica, melasma, procedimentos corporais e cuidados com a pele. Escritos a partir das dúvidas da consulta.',
+    'Notícias e artigos sobre estética no Guarujá: harmonização facial, toxina botulínica, melasma, corpo e pele em cidade de praia. Por Dra. Fernanda Paz.',
   alternates: { canonical: '/blog' },
 };
 

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: a.seo.title,
     description: a.seo.description,
     alternates: { canonical: `/blog/${a.slug}` },
-    openGraph: { title: a.seo.title, description: a.seo.description, type: 'article', publishedTime: a.data },
+    openGraph: { title: a.seo.title, description: a.seo.description, type: 'article', publishedTime: a.data, ...(a.imagem && { images: [a.imagem] }) },
   };
 }
 
@@ -31,7 +31,14 @@ export default async function ArtigoPage({ params }: Props) {
   const a = acharArtigo(slug);
   if (!a) notFound();
 
-  const outros = ARTIGOS.filter((o) => o.slug !== a.slug).slice(0, 2);
+  /* mesma categoria primeiro; o que já está em "Veja também" não se repete */
+  const candidatos = ARTIGOS.filter(
+    (o) => o.slug !== a.slug && !a.veja?.some((v) => v.href === `/blog/${o.slug}`),
+  );
+  const outros = [
+    ...candidatos.filter((o) => o.categoria === a.categoria),
+    ...candidatos.filter((o) => o.categoria !== a.categoria),
+  ].slice(0, 2);
 
   const schemas: object[] = [
     {
@@ -40,7 +47,9 @@ export default async function ArtigoPage({ params }: Props) {
       headline: a.titulo,
       description: a.seo.description,
       datePublished: a.data,
-      author: { '@type': 'Person', name: SITE.nome, jobTitle: SITE.papel },
+      inLanguage: 'pt-BR',
+      ...(a.imagem && { image: `${SITE.url}${a.imagem}` }),
+      author: { '@type': 'Person', name: SITE.nome, jobTitle: SITE.papel, url: `${SITE.url}/sobre` },
       publisher: { '@type': 'Organization', name: SITE.nome },
       mainEntityOfPage: `${SITE.url}/blog/${a.slug}`,
     },
@@ -188,6 +197,21 @@ export default async function ArtigoPage({ params }: Props) {
                 </div>
               )}
 
+              {a.veja?.length ? (
+                <nav aria-label="Veja também" className="mt-14 bg-superficie px-6 py-6 md:px-8">
+                  <p className="eyebrow-mute">Veja também</p>
+                  <ul className="mt-3">
+                    {a.veja.map((v, i) => (
+                      <li key={v.href} className={i > 0 ? 'pontilhada' : ''}>
+                        <Link href={v.href} className="display block py-3.5 text-[19px] leading-snug transition-colors hover:text-roxo">
+                          {v.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ) : null}
+
               {!REVISADO && (
               <p className="mt-10 text-[12.5px] text-tinta-3 border-l-2 border-roxo pl-4">
                 <span className="pendente-tag mr-2">Pendente</span>
@@ -208,6 +232,26 @@ export default async function ArtigoPage({ params }: Props) {
                     </details>
                   ))}
                 </section>
+              ) : null}
+
+              {a.fontes?.length ? (
+                <div className="mt-12 border-t border-linha pt-6">
+                  <p className="eyebrow-mute">Fontes</p>
+                  <ul className="mt-3 space-y-2.5">
+                    {a.fontes.map((f) => (
+                      <li key={f.href}>
+                        <a
+                          href={f.href}
+                          target="_blank"
+                          rel="noopener"
+                          className="text-[14.5px] text-tinta-2 underline decoration-linha underline-offset-4 transition-colors hover:text-roxo"
+                        >
+                          {f.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ) : null}
             </div>
 
@@ -231,7 +275,7 @@ export default async function ArtigoPage({ params }: Props) {
       <Pergunta artigo={a.titulo} />
 
       {outros.length > 0 && (
-        <section className="wrap pb-24">
+        <section className="wrap pt-16 pb-24 md:pt-20">
           <p className="eyebrow-mute">Continue lendo</p>
           <div className="grid md:grid-cols-2 gap-x-10 mt-6">
             {outros.map((o) => (

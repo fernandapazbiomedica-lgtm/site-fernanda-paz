@@ -18,24 +18,24 @@ export default function Pergunta({ artigo }: { artigo: string }) {
   const limpo = texto.trim();
 
   const mensagem = limpo
-    ? `Ola! Li o artigo "${artigo}" no site e fiquei com uma duvida:\n\n${limpo}`
-    : `Ola! Li o artigo "${artigo}" no site e fiquei com uma duvida.`;
+    ? `Olá! Li o artigo "${artigo}" no site e fiquei com uma dúvida:\n\n${limpo}`
+    : `Olá! Li o artigo "${artigo}" no site e fiquei com uma dúvida.`;
 
   return (
     <section className="bg-superficie">
       <div className="wrap py-16 md:py-20">
         <div className="max-w-2xl">
-          <p className="eyebrow">Ficou com duvida?</p>
+          <p className="eyebrow">Ficou com dúvida?</p>
           <h2 className="display text-d3 mt-4">
             Pergunte <em className="italic">direto</em>.
           </h2>
           <p className="corpo mt-4 text-[15.5px]">
-            Escreva sua duvida sobre o que voce leu. Ela chega no WhatsApp da clinica junto com o nome do
-            artigo — e e respondida em conversa, nao aqui embaixo.
+            Escreva sua dúvida sobre o que você leu. Ela chega no WhatsApp da clínica junto com o nome do
+            artigo e é respondida em conversa, não aqui embaixo.
           </p>
 
           <label htmlFor="pergunta" className="sr-only">
-            Sua duvida sobre o artigo
+            Sua dúvida sobre o artigo
           </label>
           <textarea
             id="pergunta"
@@ -52,12 +52,12 @@ export default function Pergunta({ artigo }: { artigo: string }) {
               Perguntar no WhatsApp
             </a>
             <p className="text-[13px] text-tinta-3">
-              {limpo ? `${limpo.length}/600` : 'Pode mandar sem escrever nada tambem.'}
+              {limpo ? `${limpo.length}/600` : 'Pode mandar sem escrever nada também.'}
             </p>
           </div>
 
           <p className="mt-6 max-w-medida text-[13px] italic text-tinta-3">
-            Duvida respondida por aqui e orientacao geral. Conduta para o seu caso depende de avaliacao
+            Dúvida respondida por aqui é orientação geral. Conduta para o seu caso depende de avaliação
             presencial.
           </p>
         </div>

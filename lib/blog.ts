@@ -1,3 +1,5 @@
+import { ARTIGOS_GUARUJA } from '@/lib/blog-guaruja';
+
 export type Artigo = {
   slug: string;
   titulo: string;
@@ -19,10 +21,15 @@ export type Artigo = {
     }>;
   })[];
   faq?: { p: string; r: string }[];
+  /** links internos ao fim da matéria: procedimento e leituras do mesmo assunto */
+  veja?: { label: string; href: string }[];
+  /** de onde veio o dado que não é da consulta */
+  fontes?: { label: string; href: string }[];
   seo: { title: string; description: string };
 };
 
 export const ARTIGOS: Artigo[] = [
+  ...ARTIGOS_GUARUJA,
   {
     slug: 'botox-deixa-o-rosto-congelado',
     titulo: 'Botox deixa o rosto congelado?',
